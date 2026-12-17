@@ -1,0 +1,21 @@
+# Secrets
+.env*
+!.env.example
+*.pem
+*.key
+
+# Run output, agent transcripts, debug dumps
+logs/
+outputs/
+*.log
+*.jsonl
+!**/data/**/*.jsonl
+*transcript*.json
+*session*.json
+.claude/
+
+# Caches and environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/

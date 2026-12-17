@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      # pygrep fails the commit when any line matches. No custom script needed.
+      - id: no-emails-or-home-paths
+        name: block email addresses and absolute home paths
+        language: pygrep
+        entry: '[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|example\.(com|org|net))[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|(/home/|/Users/|[A-Za-z]:\\+Users\\+)[A-Za-z0-9._-]+'
+        types: [text]
+
+      - id: pytest
+        name: offline tests
+        language: system
+        entry: uv run pytest -q
+        pass_filenames: false
+        always_run: true

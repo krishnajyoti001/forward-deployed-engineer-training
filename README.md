@@ -1,0 +1,31 @@
+# fde-training
+
+Hands-on Forward Deployed Engineer training projects built with the Claude Agent SDK.
+
+> All customer scenarios, companies and data are **fictional**. This project is for
+> learning. It is **not affiliated with or endorsed by Anthropic**.
+
+## Setup
+1. Install [uv](https://docs.astral.sh/uv/) and Git.
+2. `uv sync`
+3. `uv run pre-commit install` (secret, email, home-path and test checks on each commit)
+4. Copy `.env.example` to `.env` and add your Anthropic API key.
+
+## Spend
+Runs are capped at $0.50 each and $5 per day, using the SDK's cost estimates. Set a limit
+on your API account too.
+
+## Learning path
+- [ ] [00_setup](00_setup/README.md): environment, auth, SDK basics
+- [ ] 01_discovery: customer discovery and scoping
+- [ ] 02_context_engineering: system prompts, project memory, context
+- [ ] 03_tools_and_mcp: integrating customer systems
+- [ ] 04_messy_data: real-world data integration
+- [ ] 05_knowledge_retrieval: grounding in customer docs
+- [ ] 06_multi_agent: orchestration and subagents
+- [ ] 07_guardrails: permissions, hooks, human-in-the-loop
+- [ ] 08_evals: proving it works
+- [ ] 09_observability: logging, tracing, cost, sessions
+- [ ] 10_hardening: production reliability
+- [ ] 11_deployment: shipping to the customer
+- [ ] 12_capstone: full engagement end to end

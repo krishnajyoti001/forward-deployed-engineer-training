@@ -1,0 +1,21 @@
+[project]
+name = "fde-training"
+version = "0.1.0"
+description = "Hands-on Forward Deployed Engineer training projects (fictional scenarios, synthetic data)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "claude-agent-sdk==0.2.198",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["shared", "00_setup/tests"]
+addopts = "-m 'not live' --import-mode=importlib"
+markers = ["live: calls the real API and costs money (run with: -m live)"]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.7.0",
+    "pytest>=9.2.0",
+]

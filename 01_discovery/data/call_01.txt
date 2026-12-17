@@ -1,0 +1,39 @@
+SYNTHETIC DATA. Fictional company and people. Discovery call, Pedal Point Rentals.
+Attendees: Dana (owner), Marco (front desk lead), Sam (forward deployed engineer).
+
+Sam: Thanks for making time. What made you get in touch?
+Dana: The inbox. We need an AI for the support inbox. Something smart.
+Sam: When you say the inbox, what comes in?
+Marco: Bookings, "can I change my date", "the chain came off", refunds. All of it, one address.
+Dana: Mostly it's the same five questions.
+Marco: It is not five. Sorry. It's more like, I don't know, a lot of them are the same, but the weird ones eat the day.
+Sam: How many emails in a day?
+Marco: Summer, maybe forty. Winter, hardly any.
+Dana: Weekends are the killer. People write Friday night and hear back Monday, and by then they've rented from someone else.
+Sam: So speed matters most on booking questions?
+Dana: Yes. If someone asks whether we have a child seat on Saturday, I want that answered in minutes.
+Marco: Answered correctly. The stock sheet is a spreadsheet, and it's only right if whoever is on shift remembers to update it.
+Dana: It's mostly right.
+Marco: It was wrong twice last Saturday.
+Sam: Noted. Should replies go out on their own, or does someone check them first?
+Dana: On their own. That's the whole point, I don't want Marco sitting there approving things.
+Marco: Nothing goes out without me reading it. One wrong price and I'm the one getting shouted at across the counter.
+Dana: We'll figure that out.
+Sam: Are there replies that must never be automatic?
+Marco: Refunds. Only Dana can approve a refund, so it shouldn't promise one.
+Dana: Right. And injuries. If someone says they fell or got hurt, a person calls them. No emails from a robot.
+Sam: Sorry, my connection dropped for a second. Did you say injuries go to a phone call?
+Dana: Phone call, yes. Same day.
+Marco: Did the new locks arrive, by the way?
+Dana: Thursday. Anyway.
+Marco: Also people send photos of their driving licence for the e-bikes, just to the same inbox, so whatever this is shouldn't be keeping those or sending them anywhere.
+Sam: That's important, I'll come back to it. Which languages do customers write in?
+Dana: English. Some German and Dutch in August.
+Marco: I paste those into a translator. It's fine. It's not fine, it takes ages.
+Sam: What would make you say, in three months, that this worked?
+Dana: Weekend enquiries get an answer before Monday. And Marco stops complaining.
+Marco: I get my mornings back. Right now it's the first two hours.
+Sam: Any budget or deadline?
+Dana: Before the season opens. Not expensive. We're not a bank.
+Sam: And where do the emails live now?
+Marco: In the shared mailbox. Don't move it. Please don't make me learn a new thing.

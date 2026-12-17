@@ -46,6 +46,8 @@ Docs (`docs.claude.com` now redirects elsewhere; these are the pages used):
 Some behaviour was confirmed by reading the installed package (`types.py`,
 `_internal/transport/subprocess_cli.py`), not only the docs.
 
+The options shared by all modules and the loop over `query()` are in `shared/agent.py`.
+
 ## How to run
 Once: install [uv](https://docs.astral.sh/uv/), run `uv sync`, then copy `.env.example`
 to `.env` and add your API key.

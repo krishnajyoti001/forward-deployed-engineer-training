@@ -6,7 +6,7 @@ import importlib
 import pytest
 from claude_agent_sdk import ResultError, ResultMessage, StreamEvent, SystemMessage
 
-from shared import spend
+from shared import agent, spend
 from shared.config import DEFAULT_MODEL
 
 hello = importlib.import_module("00_setup.src.hello")  # folder names start with a digit
@@ -37,7 +37,7 @@ def offline(tmp_path, monkeypatch):
             if error:
                 raise error
 
-        monkeypatch.setattr(hello, "query", query)
+        monkeypatch.setattr(agent, "query", query)
 
     return fake_query
 

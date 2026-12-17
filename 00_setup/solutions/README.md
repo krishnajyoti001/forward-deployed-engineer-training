@@ -13,13 +13,18 @@ In `run()`:
 import time
 
 start, first = time.monotonic(), True
-async for message in query(prompt=prompt, options=build_options(budget)):
+
+def show(message):
+    nonlocal first
     text = describe(message)
     if first and isinstance(message, StreamEvent) and text:
         print(f"[first text after {time.monotonic() - start:.1f} s]")
         first = False
     print(text, end="", flush=True)
-    # ...keep the ResultMessage handling, and print message.duration_ms there
+
+result = await run_agent(prompt, build_options, show)
+print(f"[total {result.duration_ms / 1000:.1f} s]")
+return result
 ```
 A user feels the time to first text. Total duration matters for batch jobs.
 

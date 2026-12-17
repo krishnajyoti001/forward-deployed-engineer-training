@@ -17,7 +17,7 @@ on your API account too.
 
 ## Learning path
 - [x] [00_setup](00_setup/README.md): environment, auth, SDK basics
-- [ ] 01_discovery: customer discovery and scoping
+- [x] [01_discovery](01_discovery/README.md): customer discovery and scoping
 - [ ] 02_context_engineering: system prompts, project memory, context
 - [ ] 03_tools_and_mcp: integrating customer systems
 - [ ] 04_messy_data: real-world data integration

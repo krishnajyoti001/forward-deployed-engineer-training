@@ -1,0 +1,18 @@
+SYNTHETIC DATA. Fictional company and people. Discovery call, Harbour Lane Bakery.
+Attendees: Robin (owner), Ines (head baker), Sam (forward deployed engineer).
+
+Sam: What would you like help with?
+Robin: Orders. Cake orders come by phone, by message and on paper slips.
+Ines: And the slips get flour on them and vanish.
+Sam: How far ahead do people order?
+Robin: A week, usually.
+Ines: Two days, and then they act surprised.
+Robin: We say three days minimum.
+Ines: We say it. You don't enforce it.
+Sam: What must an order record?
+Ines: Pickup date, size, flavour, and allergies. Allergies cannot be optional.
+Robin: Deposit too. No deposit, no cake. Well, except regulars.
+Sam: Who counts as a regular?
+Robin: We just know.
+Sam: Where would you look at orders?
+Ines: A screen in the kitchen. I won't touch it with my hands covered in dough.

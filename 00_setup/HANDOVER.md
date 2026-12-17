@@ -7,6 +7,7 @@ tokens and estimated cost.
 
 **Configuration**
 - API key: `ANTHROPIC_API_KEY` in `.env`.
+- Model: `DEFAULT_MODEL` in `shared/config.py`.
 - Caps: `PER_RUN_USD` and `PER_DAY_USD` in `shared/spend.py`.
 
 **Data:** none. The only prompt is fixed text in `src/hello.py`, sent to the Anthropic API.

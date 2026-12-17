@@ -7,6 +7,7 @@ import pytest
 from claude_agent_sdk import ResultError, ResultMessage, StreamEvent, SystemMessage
 
 from shared import spend
+from shared.config import DEFAULT_MODEL
 
 hello = importlib.import_module("00_setup.src.hello")  # folder names start with a digit
 
@@ -43,8 +44,15 @@ def offline(tmp_path, monkeypatch):
 
 def test_options_are_isolated_and_capped():
     options = hello.build_options(0.25)
+    assert options.model == DEFAULT_MODEL
     assert options.tools == [] and options.setting_sources == []
     assert options.strict_mcp_config and options.max_budget_usd == 0.25
+
+
+def test_init_line_counts_only_plugins_from_the_machine():
+    plugins = [{"name": "a", "path": "builtin"}, {"name": "b", "path": "some/dir"}]
+    init = SystemMessage(subtype="init", data={"plugins": plugins})
+    assert "non_builtin_plugins=1" in hello.describe(init)
 
 
 def test_run_streams_text_and_records_cost(offline, capsys):
@@ -92,5 +100,6 @@ def test_live_run(capsys):
     assert result.total_cost_usd <= spend.PER_RUN_USD
     # The isolation claim: right credential, nothing loaded from this machine.
     init = capsys.readouterr().out
+    assert f"model={DEFAULT_MODEL} " in init
     assert "apiKeySource=ANTHROPIC_API_KEY" in init
-    assert "tools=0 mcp_servers=0 plugins=0" in init
+    assert "tools=0 mcp_servers=0 non_builtin_plugins=0" in init

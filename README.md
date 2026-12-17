@@ -16,7 +16,7 @@ Runs are capped at $0.50 each and $5 per day, using the SDK's cost estimates. Se
 on your API account too.
 
 ## Learning path
-- [ ] [00_setup](00_setup/README.md): environment, auth, SDK basics
+- [x] [00_setup](00_setup/README.md): environment, auth, SDK basics
 - [ ] 01_discovery: customer discovery and scoping
 - [ ] 02_context_engineering: system prompts, project memory, context
 - [ ] 03_tools_and_mcp: integrating customer systems

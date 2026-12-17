@@ -26,6 +26,7 @@ flowchart LR
 |---|---|
 | `query()` | One-shot run, returns an async iterator of messages |
 | `ClaudeAgentOptions(system_prompt=...)` | Sets the role. Left unset, this version passes an empty system prompt |
+| `model` | `claude-sonnet-5-5`, set once in `shared/config.py` |
 | `tools=[]` | Disables all tools |
 | `setting_sources=[]` | Skips user, project and local Claude settings |
 | `strict_mcp_config=True` | Ignores MCP servers configured on your machine |
@@ -55,14 +56,18 @@ uv run --env-file .env python -m 00_setup.src.hello
 
 Shape of the output (values differ on every run):
 ```
-[SystemMessage:init] model=<model> apiKeySource=ANTHROPIC_API_KEY tools=0 mcp_servers=0 plugins=0 skills=<n>
+[SystemMessage:init] model=claude-sonnet-5-5 apiKeySource=ANTHROPIC_API_KEY tools=0 mcp_servers=0 non_builtin_plugins=0
+[SystemMessage:status]
+
 <reply text, appearing piece by piece>
 [AssistantMessage] blocks: TextBlock
 [ResultMessage] subtype=success turns=1
   <model>: input=<n> output=<n> cache_read=<n> cache_write=<n>
   estimated cost: $<amount>
 ```
-You may also see other message types printed by name.
+You may also see other message types printed by name, such as a thinking block on some
+models. If you have a claude.ai login on the machine, a warning that "claude.ai connectors are
+disabled" is expected: it shows the API key took precedence.
 
 Tests: `uv run pytest` (offline, free). Live: `uv run --env-file .env pytest -m live`.
 
@@ -78,7 +83,8 @@ Tasks: [exercises/](exercises/README.md). Answers: [solutions/](solutions/README
 ## Field questions
 **"How do we know it isn't using someone's personal account?"**
 The run refuses to start without `ANTHROPIC_API_KEY`, and the init message reports
-`apiKeySource`. Settings and MCP servers from the machine are switched off.
+`apiKeySource`. Settings and MCP servers from the machine are switched off, and the live
+test checks that no plugin from the machine loaded.
 
 **"What stops a runaway bill?"**
 A per-run cap (`max_budget_usd`) and a daily ledger. Both work on client-side estimates,
@@ -93,6 +99,10 @@ would need to change.
 - `.env` is **not** loaded by the SDK. `uv run --env-file` does it here.
 - Leaving `setting_sources` unset loads your own Claude settings into the run.
 - `allowed_tools` auto-approves tools; it does not restrict them. Use `tools` for that.
+- The bundled CLI still loads its own built-in plugins, and `ResultMessage` may list a
+  second, smaller model used in the background. Its cost is included in the estimate.
+- Run from inside a Claude Code session, the agent inherits that session's `CLAUDE*`
+  environment variables. Use a plain terminal.
 - A failed run yields a `ResultMessage` and then raises, so record cost on the message.
 - The daily ledger is a local file with no lock. Deleting it resets the day's total.
 - The bundled CLI may keep session transcripts in your home folder. They are outside this

@@ -15,6 +15,7 @@ from claude_agent_sdk import (
     query,
 )
 
+from shared.config import DEFAULT_MODEL
 from shared.spend import record_spend, remaining_budget
 
 PROMPT = "In three short sentences, explain what a Forward Deployed Engineer does."
@@ -22,6 +23,7 @@ PROMPT = "In three short sentences, explain what a Forward Deployed Engineer doe
 
 def build_options(budget_usd: float) -> ClaudeAgentOptions:
     return ClaudeAgentOptions(
+        model=DEFAULT_MODEL,  # set explicitly: the CLI's own default can change
         system_prompt="You are a concise mentor for engineers.",
         tools=[],  # no tools: this agent can only talk
         setting_sources=[],  # ignore your personal Claude settings, so runs are repeatable
@@ -38,13 +40,17 @@ def describe(message: object) -> str:
         # A raw API event. Only text deltas carry words to show.
         delta = message.event.get("delta", {})
         return delta.get("text", "") if delta.get("type") == "text_delta" else ""
-    if isinstance(message, SystemMessage) and message.subtype == "init":
+    if isinstance(message, SystemMessage):
+        if message.subtype != "init":
+            return f"[SystemMessage:{message.subtype}]\n"
         data = message.data
+        # The bundled CLI has its own "builtin" plugins. Anything else came from the machine.
+        extra = sum(plugin.get("path") != "builtin" for plugin in data.get("plugins", []))
         return (
             f"[SystemMessage:init] model={data.get('model')} "
             f"apiKeySource={data.get('apiKeySource')} tools={len(data.get('tools', []))} "
             f"mcp_servers={len(data.get('mcp_servers', []))} "
-            f"plugins={len(data.get('plugins', []))} skills={len(data.get('skills', []))}\n"
+            f"non_builtin_plugins={extra}\n"
         )
     if isinstance(message, AssistantMessage):
         # The complete block, after its deltas. Name it, don't print the text twice.

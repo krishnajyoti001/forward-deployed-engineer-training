@@ -20,7 +20,7 @@ on your API account too.
 - [x] [01_discovery](01_discovery/README.md): customer discovery and scoping
 - [x] [02_context_engineering](02_context_engineering/README.md): system prompts, project memory, context
 - [x] [03_tools_and_mcp](03_tools_and_mcp/README.md): integrating customer systems
-- [ ] 04_messy_data: real-world data integration
+- [x] [04_messy_data](04_messy_data/README.md): real-world data integration
 - [ ] 05_knowledge_retrieval: grounding in customer docs
 - [ ] 06_multi_agent: orchestration and subagents
 - [ ] 07_guardrails: permissions, hooks, human-in-the-loop

@@ -1,0 +1,15 @@
+{
+  "rows": 200,
+  "duplicate_rows": 5,
+  "pii_columns": [
+    "customer_name",
+    "email",
+    "phone",
+    "notes"
+  ],
+  "missing_email": 12,
+  "slash_dates": 27,
+  "currency_symbols": 6,
+  "negative_amounts": 2,
+  "large_amounts": 3
+}

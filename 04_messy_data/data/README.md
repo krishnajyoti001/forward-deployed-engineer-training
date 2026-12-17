@@ -1,0 +1,1 @@
+Synthetic data, invented by `src/make_data.py`. No real people, orders or companies. Emails use `example.com` and phone numbers use the 555-01xx range reserved for fiction. `planted.json` lists the problems put in on purpose.

@@ -1,31 +1,96 @@
-# fde-training
+# Forward Deployed Engineer training
 
-Hands-on Forward Deployed Engineer training projects built with the Claude Agent SDK.
+Small, runnable projects for learning the job of a **Forward Deployed Engineer (FDE)**,
+built with the Claude Agent SDK.
 
 > All customer scenarios, companies and data are **fictional**. This project is for
 > learning. It is **not affiliated with or endorsed by Anthropic**.
 
-## Setup
-1. Install [uv](https://docs.astral.sh/uv/), Git and, from module 03 on, [Node.js](https://nodejs.org/).
-2. `uv sync`
-3. `uv run pre-commit install` (secret, email, home-path and test checks on each commit)
-4. Copy `.env.example` to `.env` and add your Anthropic API key.
+**Jump to:** [Why](#why-this-exists) · [Who it's for](#who-its-for) · [Modules](#modules) ·
+[Quick start](#quick-start) · [Finding your way](#finding-your-way) · [Cost and safety](#cost-and-safety)
 
-## Spend
-Runs are capped at $0.50 each and $5 per day, using the SDK's cost estimates. Set a limit
-on your API account too.
+## Why this exists
+An FDE works inside a customer's business and makes AI work on their real problem. Calling a
+model is the easy part. The harder parts look like this:
 
-## Learning path
-- [x] [00_setup](00_setup/README.md): environment, auth, SDK basics
-- [x] [01_discovery](01_discovery/README.md): customer discovery and scoping
-- [x] [02_context_engineering](02_context_engineering/README.md): system prompts, project memory, context
-- [x] [03_tools_and_mcp](03_tools_and_mcp/README.md): integrating customer systems
-- [x] [04_messy_data](04_messy_data/README.md): real-world data integration
-- [ ] 05_knowledge_retrieval: grounding in customer docs
-- [ ] 06_multi_agent: orchestration and subagents
-- [ ] 07_guardrails: permissions, hooks, human-in-the-loop
-- [ ] 08_evals: proving it works
-- [ ] 09_observability: logging, tracing, cost, sessions
-- [ ] 10_hardening: production reliability
-- [ ] 11_deployment: shipping to the customer
-- [ ] 12_capstone: full engagement end to end
+- The customer can't say clearly what they need.
+- Their systems were not built for an agent, and their data is messy.
+- A confident wrong answer, or one unwanted action, costs trust.
+- Someone else has to run it after you leave.
+
+Each module here takes one part of that job, gives you a fictional customer, and has you
+run, test, change and hand over a working answer.
+
+## Who it's for
+Developers who know **Python** and have **called an LLM API**, and want to practise
+customer-facing AI delivery. You don't need earlier experience with the Agent SDK.
+
+## Modules
+**Progress: 5 of 13 ready.** Do them in order the first time: later ones build on earlier ideas.
+
+| Status | Module | The customer problem | What you practise |
+|---|---|---|---|
+| ✅ Ready | [00 · Setup](00_setup/README.md) | "Get it running without leaking anything" | SDK basics, keys, spend caps |
+| ✅ Ready | [01 · Discovery](01_discovery/README.md) | "Here's our messy call. What do we need?" | Structured output, checking quotes |
+| ✅ Ready | [02 · Context engineering](02_context_engineering/README.md) | "The replies don't follow our rules" | System prompts, project memory |
+| ✅ Ready | [03 · Tools and MCP](03_tools_and_mcp/README.md) | "It needs our booking system" | Custom tools, MCP, permissions |
+| ✅ Ready | [04 · Messy data](04_messy_data/README.md) | "Is our export usable?" | pandas profiling, masking personal data |
+| ⬜ Planned | 05 · Knowledge retrieval | | Answering from the customer's documents, with citations |
+| ⬜ Planned | 06 · Multi-agent | | Splitting work between subagents |
+| ⬜ Planned | 07 · Guardrails | | Permissions, hooks and human approval |
+| ⬜ Planned | 08 · Evals | | Proving it works |
+| ⬜ Planned | 09 · Observability | | Logs, tokens, cost and sessions |
+| ⬜ Planned | 10 · Hardening | | Retries, timeouts and failing gracefully |
+| ⬜ Planned | 11 · Deployment | | API, Docker and health checks |
+| ⬜ Planned | 12 · Capstone | | One engagement from brief to handover |
+
+## Quick start
+You need [uv](https://docs.astral.sh/uv/) and Git. Module 03 also needs
+[Node.js](https://nodejs.org/).
+
+```
+git clone https://github.com/krishnajyoti001/forward-deployed-engineer-training.git
+cd forward-deployed-engineer-training
+uv sync
+uv run pytest
+```
+The last command runs the offline tests. It needs no API key and costs nothing.
+
+To run an agent, copy `.env.example` to `.env`, add your Anthropic API key, then:
+```
+uv run --env-file .env python -m 00_setup.src.hello
+```
+
+## Finding your way
+Every module folder has the same layout, so you only learn it once.
+
+| Open | When you want to |
+|---|---|
+| `README.md` | Understand the idea, see the diagram and run it |
+| `CUSTOMER_BRIEF.md` | Read what the fictional customer asked for |
+| `src/` | Read the code |
+| `data/` | See the synthetic input |
+| `tests/` | See what is checked |
+| `exercises/` | Change it yourself: three tasks, easy to hard |
+| `solutions/` | Compare your answer |
+| `HANDOVER.md` | See what you would leave with the customer |
+
+A good way through a module: brief → README → run it → read `src/` → do the exercises →
+read the handover.
+
+Code used by all modules is in [shared/](shared/): the agent runner, the default model and
+the spend cap.
+
+## Cost and safety
+- Running an agent calls the Anthropic API, which **costs money**.
+- Runs are capped at $0.50 each and $5 per day, using the SDK's cost estimates. Set a limit
+  on your API account too.
+- Keep your key in `.env`, which Git ignores. Never commit it.
+- Use only synthetic data here.
+
+## If you change the code
+Run `uv run pre-commit install` once. Each commit is then checked for secrets, email
+addresses, home-folder paths and failing tests.
+
+## Licence
+[MIT](LICENSE).

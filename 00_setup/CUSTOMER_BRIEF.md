@@ -7,7 +7,7 @@ machine. We want to see which credential it uses, what it can touch, and what it
 
 **Success criteria**
 - One command runs it.
-- It has no tools and loads no personal settings, plugins or MCP servers from the machine.
+- It has no tools and loads no personal settings, saved memory, plugins or MCP servers.
 - Each run shows tokens and estimated cost.
 - Spend is capped per run and per day.
 

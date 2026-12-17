@@ -30,6 +30,7 @@ flowchart LR
 | `tools=[]` | Disables all tools |
 | `setting_sources=[]` | Skips user, project and local Claude settings |
 | `strict_mcp_config=True` | Ignores MCP servers configured on your machine |
+| `env={"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1"}` | Stops notes saved on your machine reaching the model |
 | `max_turns`, `max_budget_usd` | Caps turns and estimated spend |
 | `include_partial_messages=True` | Emits `StreamEvent` for live text |
 | `SystemMessage` init `apiKeySource` | Shows which credential was used |
@@ -85,8 +86,9 @@ Tasks: [exercises/](exercises/README.md). Answers: [solutions/](solutions/README
 ## Field questions
 **"How do we know it isn't using someone's personal account?"**
 The run refuses to start without `ANTHROPIC_API_KEY`, and the init message reports
-`apiKeySource`. Settings and MCP servers from the machine are switched off, and the live
-test checks that no plugin from the machine loaded.
+`apiKeySource`. Settings, saved memory notes and MCP servers from the machine are switched
+off, and the live test checks that no plugin from the machine loaded. Managed policy settings
+and the global Claude config file are still read.
 
 **"What stops a runaway bill?"**
 A per-run cap (`max_budget_usd`) and a daily ledger. Both work on client-side estimates,
@@ -98,6 +100,9 @@ variables. This module has only been built for an Anthropic API key, and its key
 would need to change.
 
 ## Gotchas and trade-offs
+- `setting_sources=[]` is not full isolation. An earlier build of this module still passed
+  saved memory notes to the model. See
+  [what it does not control](https://code.claude.com/docs/en/agent-sdk/claude-code-features).
 - `.env` is **not** loaded by the SDK. `uv run --env-file` does it here.
 - Leaving `setting_sources` unset loads your own Claude settings into the run.
 - `allowed_tools` auto-approves tools; it does not restrict them. Use `tools` for that.

@@ -19,6 +19,9 @@ def isolated_options(budget_usd: float, **extra) -> ClaudeAgentOptions:
         strict_mcp_config=True,  # and ignore MCP servers configured on your machine
         max_budget_usd=budget_usd,
     )
+    # Auto memory (notes saved on this machine) is loaded even with setting_sources=[].
+    # Merged, so a module that passes its own env cannot switch it back on by accident.
+    extra["env"] = {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", **extra.get("env", {})}
     return ClaudeAgentOptions(**{**defaults, **extra})
 
 

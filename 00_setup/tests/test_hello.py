@@ -46,7 +46,13 @@ def test_options_are_isolated_and_capped():
     options = hello.build_options(0.25)
     assert options.model == DEFAULT_MODEL
     assert options.tools == [] and options.setting_sources == []
+    assert options.env["CLAUDE_CODE_DISABLE_AUTO_MEMORY"] == "1"
     assert options.strict_mcp_config and options.max_budget_usd == 0.25
+
+
+def test_extra_env_keeps_auto_memory_off():
+    env = agent.isolated_options(0.1, env={"X": "1"}).env
+    assert env == {"CLAUDE_CODE_DISABLE_AUTO_MEMORY": "1", "X": "1"}
 
 
 def test_init_line_counts_only_plugins_from_the_machine():

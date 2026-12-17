@@ -1,0 +1,1 @@
+Synthetic data for an invented company. `docs/` holds 50 short handbook files written by `src/make_docs.py`, including outdated and contractor versions on purpose. `questions.csv` labels which file should be found for each question.

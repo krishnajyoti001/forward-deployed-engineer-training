@@ -5,16 +5,21 @@ description = "Hands-on Forward Deployed Engineer training projects (fictional s
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "chromadb==1.5.9",
     "claude-agent-sdk==0.2.198",
     "pandas>=3.1.2",
     "pydantic>=2.14.4",
+    "tokenizers<1.0",  # 1.0.0 removed a method that chromadb 1.5.9 calls
 ]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["shared", "00_setup/tests", "01_discovery/tests", "02_context_engineering/tests", "03_tools_and_mcp/tests", "04_messy_data/tests"]
-addopts = "-m 'not live' --import-mode=importlib"
-markers = ["live: calls the real API and costs money (run with: -m live)"]
+testpaths = ["shared", "00_setup/tests", "01_discovery/tests", "02_context_engineering/tests", "03_tools_and_mcp/tests", "04_messy_data/tests", "05_knowledge_retrieval/tests"]
+addopts = "-m 'not live and not model' --import-mode=importlib"
+markers = [
+    "live: calls the real API and costs money (run with: -m live)",
+    "model: runs the local embedding model, downloaded on first use (run with: -m model)",
+]
 
 [dependency-groups]
 dev = [

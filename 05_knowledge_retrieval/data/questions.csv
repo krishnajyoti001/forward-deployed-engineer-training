@@ -1,0 +1,16 @@
+question,expected_file,style
+How many days of paid annual leave do I get?,leave-annual.md,same words
+What is the nightly limit for hotels in capital cities?,travel-hotels.md,same words
+How long do I have to submit an expense claim?,expenses-claims.md,same words
+When is pay day each month?,pay-salary.md,same words
+How many characters must a password have?,it-passwords.md,same words
+I am ill and cannot come in today. Who do I tell?,leave-sick.md,paraphrase
+We are adopting a child. How much time off is there?,leave-parental.md,paraphrase
+My notebook computer was stolen on the bus,it-laptops.md,paraphrase
+Can I claim a beer with dinner on a work trip?,expenses-meals.md,paraphrase
+What do you pay me for driving to a client?,travel-mileage.md,paraphrase
+Someone in my family has died,leave-bereavement.md,paraphrase
+I recommended a friend who got hired. Is there a reward?,pay-referral.md,paraphrase
+As a contractor what is my daily meal limit?,expenses-meals-contractors.md,look-alike
+What was the home office budget in 2025?,expenses-equipment-2025.md,look-alike
+How many days may a contractor work from home?,it-remote-contractors.md,look-alike

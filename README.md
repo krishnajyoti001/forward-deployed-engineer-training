@@ -7,7 +7,7 @@ built with the Claude Agent SDK.
 
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
 ![Claude Agent SDK 0.2.198](https://img.shields.io/badge/Claude_Agent_SDK-0.2.198-8A2BE2)
-![Modules ready: 5 of 13](https://img.shields.io/badge/modules_ready-5_of_13-green)
+![Modules ready: 6 of 13](https://img.shields.io/badge/modules_ready-6_of_13-green)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
 **[Why](#why-this-exists) · [Who it's for](#who-its-for) · [Modules](#modules) ·
@@ -36,7 +36,7 @@ Developers who know **Python** and have **called an LLM API**, and want to pract
 customer-facing AI delivery. You don't need earlier experience with the Agent SDK.
 
 ## Modules
-**Progress: 5 of 13 ready.** Do them in order the first time: later ones build on earlier ideas.
+**Progress: 6 of 13 ready.** Do them in order the first time: later ones build on earlier ideas.
 
 | Status | Module | The customer problem | What you practise |
 |---|---|---|---|
@@ -45,7 +45,7 @@ customer-facing AI delivery. You don't need earlier experience with the Agent SD
 | ✅ Ready | [02 · Context engineering](02_context_engineering/README.md) | "The replies don't follow our rules" | System prompts, project memory |
 | ✅ Ready | [03 · Tools and MCP](03_tools_and_mcp/README.md) | "It needs our booking system" | Custom tools, MCP, permissions |
 | ✅ Ready | [04 · Messy data](04_messy_data/README.md) | "Is our export usable?" | pandas profiling, masking personal data |
-| ⬜ Planned | 05 · Knowledge retrieval | | Answering from the customer's documents, with citations |
+| ✅ Ready | [05 · Knowledge retrieval](05_knowledge_retrieval/README.md) | "Answers must come from our handbook" | RAG, a vector database, checked citations |
 | ⬜ Planned | 06 · Multi-agent | | Splitting work between subagents |
 | ⬜ Planned | 07 · Guardrails | | Permissions, hooks and human approval |
 | ⬜ Planned | 08 · Evals | | Proving it works |

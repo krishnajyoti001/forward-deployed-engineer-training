@@ -1,13 +1,23 @@
+<div align="center">
+
 # Forward Deployed Engineer training
 
 Small, runnable projects for learning the job of a **Forward Deployed Engineer (FDE)**,
 built with the Claude Agent SDK.
 
+![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
+![Claude Agent SDK 0.2.198](https://img.shields.io/badge/Claude_Agent_SDK-0.2.198-8A2BE2)
+![Modules ready: 5 of 13](https://img.shields.io/badge/modules_ready-5_of_13-green)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
+
+**[Why](#why-this-exists) · [Who it's for](#who-its-for) · [Modules](#modules) ·
+[Quick start](#quick-start) · [Finding your way](#finding-your-way) · [Cost and safety](#cost-and-safety)**
+
+</div>
+
+> [!IMPORTANT]
 > All customer scenarios, companies and data are **fictional**. This project is for
 > learning. It is **not affiliated with or endorsed by Anthropic**.
-
-**Jump to:** [Why](#why-this-exists) · [Who it's for](#who-its-for) · [Modules](#modules) ·
-[Quick start](#quick-start) · [Finding your way](#finding-your-way) · [Cost and safety](#cost-and-safety)
 
 ## Why this exists
 An FDE works inside a customer's business and makes AI work on their real problem. Calling a

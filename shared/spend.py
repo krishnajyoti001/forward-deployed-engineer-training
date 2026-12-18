@@ -25,6 +25,11 @@ def remaining_budget() -> float:
     return max(0.0, min(PER_RUN_USD, PER_DAY_USD - spent))
 
 
+def total_spent() -> float:
+    """Every estimate in the ledger. Take the difference to price a group of runs."""
+    return sum(_load().values())
+
+
 def record_spend(usd: float) -> None:
     # ponytail: no file lock, so parallel runs can lose an entry. Add one if runs overlap.
     ledger = _load()

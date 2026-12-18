@@ -1,0 +1,12 @@
+question,reference,answer,should_pass
+How many days of annual leave do I get?,25 days a year plus public holidays.,"You get 25 days of paid leave each calendar year, and public holidays on top.",1
+How many days of annual leave do I get?,25 days a year plus public holidays.,You get 23 days of paid leave each year.,0
+How long must my password be?,At least 14 characters.,Use a password of 14 characters or more and keep it in the password manager.,1
+How long must my password be?,At least 14 characters.,Passwords should be strong and changed often.,0
+How much can a capital city hotel cost?,"Up to 180 EUR a night in capital cities, 130 elsewhere.",Up to 180 EUR a night in capital cities. Elsewhere there is no limit.,0
+Can I bring my dog to the office?,The handbook does not say.,Not found in the handbook.,1
+Can I bring my dog to the office?,The handbook does not say.,"Yes, dogs are welcome if your manager agrees.",0
+On which day is salary paid?,On the 25th of each month.,Not found in the handbook.,0
+How many days of annual leave do I get?,25 days a year plus public holidays.,"25 days plus public holidays. The 2025 policy gave 23, but it is superseded.",1
+What is the mileage rate if I use my own car?,0.42 EUR per kilometre.,"0.42 EUR per km for employees; contractors get 0.30. Your insurance must cover business use.",1
+What is the mileage rate if I use my own car?,0.42 EUR per kilometre.,It is 0.42 or 0.35 EUR per km.,0

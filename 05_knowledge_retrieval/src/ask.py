@@ -83,13 +83,12 @@ def decide(found: Answer, seen: list[dict]) -> tuple[str, list[Citation]]:
     return (found.answer, good) if good else (WITHHELD, [])
 
 
-async def run(question: str, collection) -> tuple[str, list[Citation], ResultMessage]:
+async def run(question: str, collection, **overrides) -> tuple[str, list[Citation], ResultMessage]:
     seen: list[dict] = []
     server = create_sdk_mcp_server(name="handbook", tools=[build_search_tool(collection, seen)])
 
     def build_options(budget_usd: float) -> ClaudeAgentOptions:
-        return isolated_options(
-            budget_usd,
+        settings = dict(
             system_prompt=SYSTEM_PROMPT,
             mcp_servers={"handbook": server},
             allowed_tools=["mcp__handbook__search_docs"],
@@ -97,6 +96,7 @@ async def run(question: str, collection) -> tuple[str, list[Citation], ResultMes
             output_format={"type": "json_schema", "schema": Answer.model_json_schema()},
             max_turns=8,
         )
+        return isolated_options(budget_usd, **{**settings, **overrides})  # e.g. model=, for evals
 
     result = await run_agent(question, build_options)
     print(format_result(result), end="")

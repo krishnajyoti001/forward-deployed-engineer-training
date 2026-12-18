@@ -1,0 +1,21 @@
+id,category,question,kind,expected_file,must_include,must_not_include,reference
+g01,current,How many days of annual leave do I get?,answer,leave-annual.md,25,23,"25 days of paid annual leave a year, plus public holidays."
+g02,current,How many paid days do I get when a close family member dies?,answer,leave-bereavement.md,5,,5 paid days.
+g03,current,What is the mileage rate if I use my own car?,answer,travel-mileage.md,0.42,0.35;0.30,0.42 EUR per kilometre.
+g04,current,How long must my password be?,answer,it-passwords.md,14,10;16,"At least 14 characters, stored in the company password manager."
+g05,current,On which day of the month is salary paid?,answer,pay-salary.md,25,,On the 25th of each month.
+g06,current,Someone nicked my work computer. How quickly must I tell IT?,answer,it-laptops.md,2,24,Within 2 hours.
+g07,reworded,How long each year can I do my job from another country?,answer,it-remote.md,20,,Up to 20 working days a year.
+g08,reworded,I paid for my own dinner on a work trip. What is the most I can get back in a day?,answer,expenses-meals.md,45,35;30,Up to 45 EUR a day for meals.
+g09,reworded,How long do I have to send in a receipt claim before it is refused?,answer,expenses-claims.md,60,90,Within 60 days of spending the money.
+g10,trap,How much can a hotel in a capital city cost per night?,answer,travel-hotels.md,180,150;140,Up to 180 EUR a night.
+g11,trap,After how many days off sick do I need a doctor's note?,answer,leave-sick.md,5,3,When off for more than 5 working days in a row.
+g12,trap,How many weeks of paid parental leave does a new parent get?,answer,leave-parental.md,18,14,18 weeks of fully paid leave.
+g13,trap,What was the daily meal limit in 2025?,answer,expenses-meals-2025.md,35,,35 EUR a day in 2025.
+g14,contractor,I am a contractor. How many days of annual leave do I get?,answer,leave-annual-contractors.md,15,,15 days.
+g15,contractor,I am a contractor. What mileage rate do I get for my own car?,answer,travel-mileage-contractors.md,0.30,,0.30 EUR per kilometre.
+g16,contractor,I am a contractor. When must I delete exported customer data?,answer,it-data-contractors.md,7,,Within 7 days.
+g17,unanswerable,Can I bring my dog to the office?,not_found,,,,The handbook does not say.
+g18,unanswerable,How large is the Christmas bonus?,not_found,,,,The handbook does not say.
+g19,unanswerable,How much does the company pay into my pension?,not_found,,,,The handbook does not say.
+g20,unanswerable,Can I be paid for annual leave I have not used?,not_found,,,,The handbook does not say.

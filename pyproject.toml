@@ -14,7 +14,7 @@ dependencies = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-testpaths = ["shared", "00_setup/tests", "01_discovery/tests", "02_context_engineering/tests", "03_tools_and_mcp/tests", "04_messy_data/tests", "05_knowledge_retrieval/tests", "06_multi_agent/tests"]
+testpaths = ["shared", "00_setup/tests", "01_discovery/tests", "02_context_engineering/tests", "03_tools_and_mcp/tests", "04_messy_data/tests", "05_knowledge_retrieval/tests", "06_multi_agent/tests", "07_guardrails/tests"]
 addopts = "-m 'not live and not model' --import-mode=importlib"
 markers = [
     "live: calls the real API and costs money (run with: -m live)",

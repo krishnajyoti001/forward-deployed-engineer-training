@@ -7,7 +7,7 @@ built with the Claude Agent SDK.
 
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-blue)
 ![Claude Agent SDK 0.2.198](https://img.shields.io/badge/Claude_Agent_SDK-0.2.198-8A2BE2)
-![Modules ready: 7 of 13](https://img.shields.io/badge/modules_ready-7_of_13-green)
+![Modules ready: 8 of 13](https://img.shields.io/badge/modules_ready-8_of_13-green)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-lightgrey)](LICENSE)
 
 **[Why](#why-this-exists) · [Who it's for](#who-its-for) · [Modules](#modules) ·
@@ -36,7 +36,7 @@ Developers who know **Python** and have **called an LLM API**, and want to pract
 customer-facing AI delivery. You don't need earlier experience with the Agent SDK.
 
 ## Modules
-**Progress: 7 of 13 ready.** Do them in order the first time: later ones build on earlier ideas.
+**Progress: 8 of 13 ready.** Do them in order the first time: later ones build on earlier ideas.
 
 | Status | Module | The customer problem | What you practise |
 |---|---|---|---|
@@ -47,7 +47,7 @@ customer-facing AI delivery. You don't need earlier experience with the Agent SD
 | ✅ Ready | [04 · Messy data](04_messy_data/README.md) | "Is our export usable?" | pandas profiling, masking personal data |
 | ✅ Ready | [05 · Knowledge retrieval](05_knowledge_retrieval/README.md) | "Answers must come from our handbook" | RAG, a vector database, checked citations |
 | ✅ Ready | [06 · Multi-agent](06_multi_agent/README.md) | "Draft our staff FAQ, and check it" | An orchestrator, three subagents, and code that decides |
-| ⬜ Planned | 07 · Guardrails | | Permissions, hooks and human approval |
+| ✅ Ready | [07 · Guardrails](07_guardrails/README.md) | "Nothing changes unless we say yes" | Permissions, a hook for hard limits, an approval gate on writes |
 | ⬜ Planned | 08 · Evals | | Proving it works |
 | ⬜ Planned | 09 · Observability | | Logs, tokens, cost and sessions |
 | ⬜ Planned | 10 · Hardening | | Retries, timeouts and failing gracefully |
